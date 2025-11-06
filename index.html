@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Chen - Product Designer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+            position: relative;
+        }
+
+        /* Animated Background with Grid */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s ease-in-out infinite;
+        }
+
+        @keyframes gridMove {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-25px, -25px); }
+        }
+
+        .bg-animation::before,
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+            filter: blur(40px);
+        }
+
+        .bg-animation::before {
+            width: 400px;
+            height: 400px;
+            top: 20%;
+            left: 10%;
+            background: radial-gradient(circle, rgba(0,255,255,0.1) 0%, transparent 70%);
+            animation-delay: 0s;
+        }
+
+        .bg-animation::after {
+            width: 300px;
+            height: 300px;
+            bottom: 20%;
+            right: 10%;
+            background: radial-gradient(circle, rgba(255,0,255,0.1) 0%, transparent 70%);
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            25% { transform: translateY(-30px) translateX(20px); }
+            50% { transform: translateY(-10px) translateX(-20px); }
+            75% { transform: translateY(-40px) translateX(10px); }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 15px;
+            position: relative;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 60px 50px;
+            width: 100%;
+            max-width: 900px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 255, 255, 0.1);
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffff, #ff00ff, transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .hero-left {
+            text-align: left;
+        }
+
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: flex-end;
+            text-align: right;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #00ffff 50%, #ff00ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-weight: 400;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .description {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .location-time {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 200px;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .location svg {
+            width: 16px;
+            height: 16px;
+            color: #00ffff;
+        }
+
+        .time-display {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .current-time {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00ffff 0%, #ff00ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Courier New', monospace;
+        }
+
+        .current-date {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 2px solid transparent;
+            color: #fff;
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+            border-radius: 50px;
+            z-index: -1;
+            animation: borderRotate 3s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            0% { background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff); }
+            25% { background: linear-gradient(45deg, #ff00ff, #ffff00, #00ffff, #ff00ff); }
+            50% { background: linear-gradient(45deg, #ffff00, #00ffff, #ff00ff, #ffff00); }
+            75% { background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff); }
+            100% { background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff); }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-button span {
+            z-index: 2;
+            position: relative;
+        }
+
+        .cta-button svg {
+            transition: transform 0.3s ease;
+            z-index: 2;
+        }
+
+        .cta-button:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .footer-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #fff;
+        }
+
+        .footer-icon:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 255, 255, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .footer-icon svg {
+            width: 24px;
+            height: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-icon:hover svg {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
+        }
+
+        /* Matrix Rain */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .matrix-column {
+            position: absolute;
+            top: -100%;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            opacity: 0.2;
+            animation: matrixFall linear infinite;
+        }
+
+        @keyframes matrixFall {
+            0% { top: -100%; opacity: 0; }
+            10% { opacity: 0.2; }
+            90% { opacity: 0.2; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* Cursor Trail */
+        .cursor-trail {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #00ffff, transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: screen;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #00ffff, #ff00ff);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #00cccc, #cc00cc);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 0 8px;
+                align-items: center;
+            }
+
+            .hero-card {
+                padding: 40px 25px;
+                margin: 10px 0;
+                border-radius: 20px;
+                max-width: calc(100vw - 16px);
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 255, 255, 0.15);
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .hero-right {
+                align-items: center;
+                text-align: center;
+            }
+
+            .hero-left {
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+                margin-bottom: 15px;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+                margin-bottom: 20px;
+            }
+
+            .hero .description {
+                font-size: 0.95rem;
+                margin-bottom: 30px;
+            }
+
+            .location-time {
+                width: 100%;
+                max-width: 280px;
+                margin: 0 auto;
+            }
+
+            .cta-button {
+                padding: 14px 28px;
+                font-size: 15px;
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+
+            .footer {
+                bottom: 20px;
+                right: 20px;
+                gap: 12px;
+            }
+
+            .footer-icon {
+                width: 45px;
+                height: 45px;
+            }
+
+            .footer-icon svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 0 5px;
+            }
+
+            .hero-card {
+                padding: 35px 20px;
+                margin: 8px 0;
+                border-radius: 18px;
+                max-width: calc(100vw - 10px);
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .hero .description {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+
+            .location-time {
+                padding: 15px;
+            }
+
+            .current-time {
+                font-size: 1.5rem;
+            }
+
+            .footer {
+                bottom: 15px;
+                right: 15px;
+                gap: 10px;
+            }
+
+            .footer-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+            }
+
+            .footer-icon svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        /* Tablet */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .hero-card {
+                padding: 50px 40px;
+                max-width: 800px;
+            }
+
+            .hero-content {
+                gap: 35px;
+            }
+        }
+
+        /* Large screens */
+        @media (min-width: 1200px) {
+            .hero-card {
+                padding: 70px 60px;
+                max-width: 1000px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="matrix-rain" id="matrixRain"></div>
+    
+    <section class="hero">
+        <div class="hero-card">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <h1 id="heroTitle">Alex Chen</h1>
+                    <p class="subtitle">Product Designer & Creative Developer</p>
+                    <p class="description">I craft exceptional digital experiences through thoughtful design and innovative development. Specializing in user-centered design, modern web technologies, and creative problem solving.</p>
+                    <a href="#contact" class="cta-button">
+                        <span>Let's Collaborate</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+                
+                <div class="hero-right">
+                    <div class="location-time">
+                        <div class="location">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span id="userLocation">Tangerang, ID</span>
+                        </div>
+                        <div class="time-display">
+                            <div class="current-time" id="currentTime">00:00</div>
+                            <div class="current-date" id="currentDate">Tuesday, Sep 23</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer">
+        <a href="mailto:hello@alexchen.design" class="footer-icon" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+            </svg>
+        </a>
+        <a href="#blog" class="footer-icon" title="Blog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14,2 14,8 20,8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10,9 9,9 8,9"/>
+            </svg>
+        </a>
+    </div>
+
+    <script>
+        // Matrix Rain Effect - Lighter
+        function createMatrixRain() {
+            const matrixContainer = document.getElementById('matrixRain');
+            const characters = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            
+            function createColumn() {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = Math.random() * 100 + '%';
+                column.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                column.style.animationDelay = Math.random() * 2 + 's';
+                
+                let text = '';
+                for (let i = 0; i < Math.floor(Math.random() * 15 + 8); i++) {
+                    text += characters[Math.floor(Math.random() * characters.length)] + '<br>';
+                }
+                column.innerHTML = text;
+                
+                matrixContainer.appendChild(column);
+                
+                setTimeout(() => {
+                    column.remove();
+                }, 7000);
+            }
+            
+            setInterval(createColumn, 500);
+        }
+
+        // Cursor Trail Effect
+        function createCursorTrail() {
+            const trail = [];
+            let mouse = { x: 0, y: 0 };
+            
+            document.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+            
+            function updateTrail() {
+                for (let i = 0; i < trail.length; i++) {
+                    const dot = trail[i];
+                    const nextDot = trail[i + 1] || mouse;
+                    
+                    dot.x += (nextDot.x - dot.x) * 0.35;
+                    dot.y += (nextDot.y - dot.y) * 0.35;
+                    dot.element.style.left = dot.x + 'px';
+                    dot.element.style.top = dot.y + 'px';
+                    dot.element.style.opacity = (trail.length - i) / trail.length;
+                }
+                
+                requestAnimationFrame(updateTrail);
+            }
+            
+            for (let i = 0; i < 8; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'cursor-trail';
+                dot.style.opacity = (8 - i) / 8;
+                document.body.appendChild(dot);
+                
+                trail.push({
+                    x: 0,
+                    y: 0,
+                    element: dot
+                });
+            }
+            
+            updateTrail();
+        }
+
+        // Typing Effect for Hero Text
+        function createTypingEffect() {
+            const text = "Alex Chen";
+            const heroTitle = document.getElementById('heroTitle');
+            let index = 0;
+            
+            heroTitle.innerHTML = '';
+            
+            function typeChar() {
+                if (index < text.length) {
+                    heroTitle.innerHTML += text[index];
+                    index++;
+                    setTimeout(typeChar, 150);
+                } else {
+                    // Add cursor blink effect
+                    const cursor = document.createElement('span');
+                    cursor.innerHTML = '|';
+                    cursor.style.animation = 'blink 1s infinite';
+                    cursor.style.marginLeft = '5px';
+                    heroTitle.appendChild(cursor);
+                }
+            }
+            
+            setTimeout(typeChar, 800);
+        }
+
+        // Real-time Clock
+        function updateTime() {
+            const now = new Date();
+            const timeOptions = {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false,
+                timeZone: 'Asia/Jakarta'
+            };
+            
+            const dateOptions = {
+                weekday: 'long',
+                month: 'short',
+                day: 'numeric',
+                timeZone: 'Asia/Jakarta'
+            };
+
+            const timeString = now.toLocaleTimeString('en-US', timeOptions);
+            const dateString = now.toLocaleDateString('en-US', dateOptions);
+
+            document.getElementById('currentTime').textContent = timeString;
+            document.getElementById('currentDate').textContent = dateString;
+        }
+
+        // Get user location (simplified)
+        function updateLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        // In a real app, you'd use reverse geocoding API
+                        // For demo, we'll keep the default
+                        console.log('Location:', position.coords.latitude, position.coords.longitude);
+                    },
+                    (error) => {
+                        console.log('Location access denied');
+                    }
+                );
+            }
+        }
+
+        // Floating particles
+        function createFloatingParticle() {
+            const particle = document.createElement('div');
+            const size = Math.random() * 3 + 2;
+            const colors = ['#00ffff', '#ff00ff', '#00ff41'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            particle.style.position = 'fixed';
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.background = `radial-gradient(circle, ${color}, transparent)`;
+            particle.style.borderRadius = '50%';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '1';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.top = '100vh';
+            particle.style.animation = `floatUp ${5 + Math.random() * 3}s linear forwards`;
+            particle.style.filter = 'blur(1px)';
+            particle.style.opacity = '0.7';
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 8000);
+        }
+
+        // Add enhanced CSS animations
+        const enhancedStyle = document.createElement('style');
+        enhancedStyle.textContent = `
+            @keyframes floatUp {
+                to {
+                    transform: translateY(-110vh) rotate(360deg);
+                    opacity: 0;
+                    filter: blur(2px);
+                }
+            }
+            
+            @keyframes blink {
+                0%, 50% { opacity: 1; }
+                51%, 100% { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(enhancedStyle);
+
+        // Initialize all effects
+        window.addEventListener('load', () => {
+            createMatrixRain();
+            createCursorTrail();
+            createTypingEffect();
+            updateTime();
+            updateLocation();
+            
+            // Update time every second
+            setInterval(updateTime, 1000);
+            
+            // Create floating particles
+            setInterval(createFloatingParticle, 3000);
+        });
+
+        // 3D tilt effect for hero card
+        const heroCard = document.querySelector('.hero-card');
+        heroCard.addEventListener('mousemove', (e) => {
+            const rect = heroCard.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = (y - centerY) / 30;
+            const rotateY = (centerX - x) / 30;
+            
+            heroCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+        });
+        
+        heroCard.addEventListener('mouseleave', () => {
+            heroCard.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+        });
+    </script>
+</body>
+</html>
